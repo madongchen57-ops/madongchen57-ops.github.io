@@ -7,6 +7,14 @@
   if (window.__PUJIAN_STATIC_API__) return;
   window.__PUJIAN_STATIC_API__ = true;
 
+  // 公开版只保留制谱功能：隐藏「音频转谱 MP3」（本机助手入口）。
+  try {
+    var st = document.createElement('style');
+    st.textContent = '.audio-transcription-entry{display:none !important}';
+    document.head.appendChild(st);
+  } catch (e) {}
+
+
   var K = 'pujian.public.scores.v1';   // 我的谱库（这个浏览器）
   var FK = 'pujian.public.files.v1';    // 上传文件（小文件内嵌为 data URL）
   var USER = { id: 'public', nickname: '访客', role: 'user' };
